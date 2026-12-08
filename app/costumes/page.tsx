@@ -3,10 +3,12 @@
 import { useMemo, useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { Search } from "lucide-react";
-import { costumes, classicalForms, folkStates, type MainCategory } from "@/lib/catalog";
+import { classicalForms, folkStates, type MainCategory } from "@/lib/catalog";
+import { useSiteStore } from "@/lib/site-store";
 import { CostumeCard } from "@/components/CostumeCard";
 
 function CatalogContent() {
+  const { costumes } = useSiteStore();
   const searchParams = useSearchParams();
   const initialCat = (searchParams.get("category") as MainCategory | null) ?? "all";
   const initialForm = searchParams.get("form") ?? "all";

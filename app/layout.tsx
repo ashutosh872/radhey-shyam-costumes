@@ -4,6 +4,7 @@ import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
+import { SiteStoreProvider } from "@/lib/site-store";
 import { siteConfig } from "@/lib/site-config";
 
 const playfair = Playfair_Display({
@@ -33,11 +34,13 @@ export default function RootLayout({
       lang="en"
       className={`${playfair.variable} ${plusJakarta.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#FAF7F2] text-[#1F1A1C]">
-        <Navbar />
-        <main className="flex-1">{children}</main>
-        <Footer />
-        <WhatsAppFloat />
+      <body className="min-h-full flex flex-col bg-[#FAF7F2] text-[#1F1A1C] overflow-x-hidden">
+        <SiteStoreProvider>
+          <Navbar />
+          <main className="flex-1">{children}</main>
+          <Footer />
+          <WhatsAppFloat />
+        </SiteStoreProvider>
       </body>
     </html>
   );

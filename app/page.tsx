@@ -1,10 +1,13 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowRight, Award, Scissors, Sparkles, Users } from "lucide-react";
-import { siteConfig } from "@/lib/site-config";
-import { classicalForms, costumes, folkStates } from "@/lib/catalog";
+import { classicalForms, folkStates } from "@/lib/catalog";
+import { useSiteStore } from "@/lib/site-store";
 import { CostumeCard } from "@/components/CostumeCard";
 
 export default function HomePage() {
+  const { config: siteConfig, costumes } = useSiteStore();
   const featured = costumes.filter((c) => c.featured);
 
   return (

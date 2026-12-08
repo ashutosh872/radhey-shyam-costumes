@@ -126,6 +126,7 @@ export const costumes: Costume[] = [
       { name: "Cream & Copper Gold", hex: "#D6C7B2" },
     ],
     accentGradient: "from-[#D6C7B2] via-[#C89B3C] to-[#8C6D2E]",
+    image: "/images/mohiniyattam-costume.jpg",
     featured: true,
   },
   {
@@ -144,6 +145,7 @@ export const costumes: Costume[] = [
       { name: "Indigo & Red", hex: "#312E81" },
     ],
     accentGradient: "from-[#A16207] via-[#7C2D12] to-[#312E81]",
+    image: "/images/odissi-costume.jpg",
     featured: true,
   },
   {
@@ -181,6 +183,7 @@ export const costumes: Costume[] = [
       { name: "Ivory & Crimson", hex: "#991B1B" },
     ],
     accentGradient: "from-[#CA8A04] via-[#B45309] to-[#991B1B]",
+    image: "/images/folk-garba-costume.jpg",
   },
   {
     slug: "maharashtra-lavani-nauvari-set",
@@ -199,6 +202,7 @@ export const costumes: Costume[] = [
       { name: "Magenta", hex: "#A21CAF" },
     ],
     accentGradient: "from-[#6B21A8] via-[#A21CAF] to-[#C89B3C]",
+    image: "/images/odissi-costume.jpg",
   },
   {
     slug: "punjab-bhangra-giddha-ensemble",
@@ -217,6 +221,7 @@ export const costumes: Costume[] = [
       { name: "Crimson & Gold", hex: "#DC2626" },
     ],
     accentGradient: "from-[#EA580C] via-[#DC2626] to-[#1D4ED8]",
+    image: "/images/folk-garba-costume.jpg",
   },
   {
     slug: "rajasthan-ghoomar-poshak",

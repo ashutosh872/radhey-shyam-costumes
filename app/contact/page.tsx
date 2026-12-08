@@ -1,9 +1,12 @@
+"use client";
+
 import { MapPin, Phone, Mail, Clock, MessageCircle } from "lucide-react";
-import { siteConfig } from "@/lib/site-config";
+import { useSiteStore } from "@/lib/site-store";
 
 export default function ContactPage() {
-  const waHref = `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(
-    `Namaste ${siteConfig.businessName}! I would like to connect regarding dance costumes.`
+  const { config } = useSiteStore();
+  const waHref = `https://wa.me/${config.whatsappNumber}?text=${encodeURIComponent(
+    `Namaste ${config.businessName}! I would like to connect regarding dance costumes.`
   )}`;
 
   return (
@@ -21,25 +24,23 @@ export default function ContactPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="rounded-2xl border border-[#E8DEC8] bg-white p-6 space-y-4">
-          <h2 className="font-serif text-xl font-bold text-[#6B1D2F]">
-            {siteConfig.businessName}
-          </h2>
+          <h2 className="font-serif text-xl font-bold text-[#6B1D2F]">{config.businessName}</h2>
           <div className="space-y-3 text-sm text-[#4A4245]">
             <p className="flex items-start gap-3">
               <MapPin className="h-4 w-4 text-[#C89B3C] shrink-0 mt-1" />
-              <span>{siteConfig.address}</span>
+              <span>{config.address}</span>
             </p>
             <p className="flex items-center gap-3">
               <Phone className="h-4 w-4 text-[#C89B3C] shrink-0" />
-              <span>{siteConfig.phoneDisplay}</span>
+              <span>{config.phoneDisplay}</span>
             </p>
             <p className="flex items-center gap-3">
               <Mail className="h-4 w-4 text-[#C89B3C] shrink-0" />
-              <span>{siteConfig.email}</span>
+              <span>{config.email}</span>
             </p>
             <p className="flex items-center gap-3">
               <Clock className="h-4 w-4 text-[#C89B3C] shrink-0" />
-              <span>{siteConfig.hours}</span>
+              <span>{config.hours}</span>
             </p>
           </div>
         </div>
