@@ -14,68 +14,77 @@ export default function HomePage() {
 
   return (
     <div>
-      {/* 1. Ornate Royal Hero Banner (vastravinyas.com inspired) */}
-      <section className="relative overflow-hidden bg-[radial-gradient(ellipse_at_top_right,_#8E2940_0%,_#6B1D2F_42%,_#2B0A12_100%)] text-white border-b-4 border-[#C89B3C]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-6 space-y-6">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#E6C36E]/60 bg-black/30 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-[#E6C36E] shadow-sm">
+      {/* 1. Full-Scale Editorial Hero Banner (vastravinyas.com inspired) */}
+      <section className="relative overflow-hidden bg-[#2B0A12] text-white border-b-4 border-[#C89B3C] min-h-[540px] flex items-center">
+        {/* Large Full-Bleed Background Showcase */}
+        <div className="absolute inset-0 grid grid-cols-1 md:grid-cols-2 opacity-45">
+          <img
+            src={assetPath("/images/real/costume-1.jpeg")}
+            alt="Kathak Classical Dance Costume"
+            className="h-full w-full object-cover object-top"
+          />
+          <img
+            src={assetPath("/images/real/costume-4.jpeg")}
+            alt="Bharatanatyam Classical Dance Costume"
+            className="hidden md:block h-full w-full object-cover object-top"
+          />
+        </div>
+        <div className="absolute inset-0 bg-gradient-to-r from-[#2B0A12]/95 via-[#4D1321]/80 to-[#2B0A12]/55" />
+
+        <div className="relative z-10 mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8 py-16 sm:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-7 space-y-6">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#E6C36E]/70 bg-black/40 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-[#E6C36E]">
               <Sparkles className="h-3.5 w-3.5" />
               Family Heritage Since {siteConfig.establishedYear} &bull; {siteConfig.businessName}
             </span>
 
-            <h1 className="font-serif text-4xl sm:text-5xl lg:text-[54px] font-bold leading-[1.1] text-white drop-shadow-sm">
+            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] text-white drop-shadow">
               Crafting Timeless Dance Attire for Over{" "}
               <span className="text-[#E6C36E]">Seven Decades.</span>
             </h1>
 
-            <p className="text-base sm:text-lg text-[#F7EFE2]/95 max-w-xl leading-relaxed">
+            <p className="text-base sm:text-lg text-[#F7EFE2] max-w-xl leading-relaxed">
               {siteConfig.introText}
             </p>
 
-            <div className="flex flex-wrap gap-3 pt-1">
+            <div className="flex flex-wrap gap-3 pt-2">
               <Link
                 href="/costumes"
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#C89B3C] to-[#E6C36E] px-7 py-3.5 text-sm font-bold text-[#1F1A1C] shadow-lg hover:brightness-105 transition-all"
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#C89B3C] to-[#E6C36E] px-7 py-3.5 text-sm font-bold text-[#1F1A1C] shadow-xl hover:brightness-105 transition-all"
               >
                 Explore Costumes <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 href="/custom-orders"
-                className="inline-flex items-center gap-2 rounded-full border-2 border-[#E6C36E]/70 bg-black/20 px-6 py-3.5 text-sm font-semibold text-white hover:bg-white/15 transition-colors"
+                className="inline-flex items-center gap-2 rounded-full border-2 border-[#E6C36E]/80 bg-black/30 px-6 py-3.5 text-sm font-semibold text-white hover:bg-white/15 transition-colors"
               >
                 Send Custom Inquiry
               </Link>
             </div>
           </div>
 
-          {/* Ornate Gold-Framed Gallery Showcase */}
-          <div className="lg:col-span-6 grid grid-cols-3 gap-3 sm:gap-5 items-center">
-            {[
-              { src: "/images/real/costume-1.jpeg", label: "Kathak" },
-              { src: "/images/real/costume-4.jpeg", label: "Bharatanatyam" },
-              { src: "/images/real/costume-8.jpeg", label: "Mohiniyattam & Folk" },
-            ].map((item, idx) => (
-              <Link
-                key={item.src}
-                href="/costumes"
-                className={`group relative overflow-hidden rounded-t-full rounded-b-2xl border-[3px] border-[#E6C36E] bg-[#2B0A12] p-1 shadow-[0_20px_50px_rgba(0,0,0,0.45)] aspect-[3/4] ${
-                  idx === 1 ? "sm:-translate-y-5 scale-[1.03]" : ""
-                }`}
-              >
-                <div className="relative h-full w-full overflow-hidden rounded-t-full rounded-b-xl">
-                  <img
-                    src={assetPath(item.src)}
-                    alt={item.label}
-                    className="h-full w-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-3 text-center">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#E6C36E]">
-                      {item.label}
-                    </span>
-                  </div>
+          {/* Large Featured Portrait Showcase Card */}
+          <div className="lg:col-span-5 hidden sm:block">
+            <Link
+              href="/costumes/royal-kathak-anarkali-set"
+              className="group block relative overflow-hidden rounded-t-full rounded-b-3xl border-[4px] border-[#E6C36E] bg-[#1F070D] p-1.5 shadow-[0_25px_60px_rgba(0,0,0,0.6)] max-w-sm mx-auto aspect-[3/4]"
+            >
+              <div className="relative h-full w-full overflow-hidden rounded-t-full rounded-b-2xl">
+                <img
+                  src={assetPath("/images/real/costume-8.jpeg")}
+                  alt="Signature Classical Dance Costume"
+                  className="h-full w-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent p-5 text-center">
+                  <span className="block text-[11px] font-bold uppercase tracking-widest text-[#E6C36E]">
+                    Bespoke Tailoring &bull; Est. 1950
+                  </span>
+                  <span className="font-serif text-lg font-bold text-white">
+                    View Signature Collection &rarr;
+                  </span>
                 </div>
-              </Link>
-            ))}
+              </div>
+            </Link>
           </div>
         </div>
       </section>

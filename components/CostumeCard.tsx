@@ -1,12 +1,18 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import type { Costume } from "@/lib/catalog";
+import { costumes as staticCostumes, type Costume } from "@/lib/catalog";
 import { assetPath } from "@/lib/site-config";
 
+const staticSlugs = new Set(staticCostumes.map((c) => c.slug));
+
 export function CostumeCard({ costume }: { costume: Costume }) {
+  const href = staticSlugs.has(costume.slug)
+    ? `/costumes/${costume.slug}`
+    : `/costumes/detail?slug=${encodeURIComponent(costume.slug)}`;
+
   return (
     <Link
-      href={`/costumes/${costume.slug}`}
+      href={href}
       className="group flex flex-col overflow-hidden rounded-2xl border border-[#E8DEC8] bg-white shadow-sm hover:shadow-xl hover:border-[#C89B3C] transition-all duration-300"
     >
       {/* Crisp Tall Portrait Photo (matching vastravinyas.com showcase) */}

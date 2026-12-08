@@ -35,7 +35,7 @@ interface SiteStoreValue {
 }
 
 const STORAGE_KEY_CONFIG = "rsct_site_config_v1";
-const STORAGE_KEY_COSTUMES = "rsct_costumes_v1";
+const STORAGE_KEY_COSTUMES = "rsct_costumes_v2";
 
 const SiteStoreContext = createContext<SiteStoreValue | null>(null);
 
@@ -46,6 +46,7 @@ export function SiteStoreProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     try {
+      localStorage.removeItem("rsct_costumes_v1");
       const savedConfig = localStorage.getItem(STORAGE_KEY_CONFIG);
       const savedCostumes = localStorage.getItem(STORAGE_KEY_COSTUMES);
       if (savedConfig) setConfig({ ...defaultFullConfig, ...JSON.parse(savedConfig) });
