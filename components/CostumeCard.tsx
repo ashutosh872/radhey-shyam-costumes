@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { Costume } from "@/lib/catalog";
 import { assetPath } from "@/lib/site-config";
 
@@ -7,60 +7,54 @@ export function CostumeCard({ costume }: { costume: Costume }) {
   return (
     <Link
       href={`/costumes/${costume.slug}`}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-[#E8DEC8] bg-white shadow-sm hover:shadow-md hover:border-[#C89B3C] transition-all"
+      className="group flex flex-col overflow-hidden rounded-2xl border border-[#E8DEC8] bg-white shadow-sm hover:shadow-xl hover:border-[#C89B3C] transition-all duration-300"
     >
-      {/* Visual Costume Image / Showcase Banner */}
+      {/* Crisp Tall Portrait Photo (matching vastravinyas.com showcase) */}
       <div
-        className={`relative h-56 w-full bg-gradient-to-br ${costume.accentGradient} p-5 flex flex-col justify-between text-white overflow-hidden`}
+        className={`relative aspect-[3/4] w-full bg-gradient-to-br ${costume.accentGradient} overflow-hidden`}
       >
         {costume.image ? (
           <img
             src={assetPath(costume.image)}
             alt={costume.name}
-            className="absolute inset-0 h-full w-full object-cover group-hover:scale-105 transition-transform duration-300"
+            className="h-full w-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
           />
         ) : null}
-        <div className="relative z-10 flex items-center justify-between gap-2">
-          <span className="rounded-full bg-black/45 backdrop-blur px-3 py-1 text-[11px] font-semibold uppercase tracking-wider">
+
+        <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+          <span className="rounded-full bg-[#6B1D2F]/90 backdrop-blur px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white shadow">
             {costume.danceForm}
           </span>
           {costume.state && (
-            <span className="rounded-full bg-black/35 backdrop-blur px-2.5 py-1 text-[11px] font-medium">
+            <span className="rounded-full bg-white/90 backdrop-blur px-2.5 py-1 text-[11px] font-semibold text-[#1F1A1C] shadow">
               {costume.state}
             </span>
           )}
         </div>
-
-        <div className="relative z-10 space-y-1 rounded-xl bg-gradient-to-t from-black/75 via-black/40 to-transparent -mx-5 -mb-5 p-5 pt-8">
-          <div className="inline-flex items-center gap-1 text-[11px] text-white/90">
-            <Sparkles className="h-3 w-3" />
-            Custom Tailored &bull; Since 1950
-          </div>
-          <p className="font-serif text-lg font-semibold leading-snug line-clamp-2">
-            {costume.name}
-          </p>
-        </div>
       </div>
 
-      {/* Details */}
-      <div className="flex flex-1 flex-col justify-between p-5 space-y-4">
-        <div className="space-y-2">
-          <p className="text-sm text-[#574F52] line-clamp-2">{costume.shortDescription}</p>
-          <p className="text-xs text-[#8C6D2E] font-medium">Fabric: {costume.fabric}</p>
+      {/* Clean White Card Info */}
+      <div className="flex flex-1 flex-col justify-between p-4 sm:p-5 space-y-3">
+        <div className="space-y-1.5">
+          <h3 className="font-serif text-lg font-bold text-[#1F1A1C] group-hover:text-[#6B1D2F] transition-colors line-clamp-2">
+            {costume.name}
+          </h3>
+          <p className="text-xs text-[#574F52] line-clamp-2 leading-relaxed">
+            {costume.shortDescription}
+          </p>
         </div>
 
-        <div className="flex items-center justify-between pt-2 border-t border-[#F2ECE0]">
-          {/* Color Swatches */}
+        <div className="flex items-center justify-between pt-3 border-t border-[#F2ECE0]">
           <div className="flex items-center gap-1.5">
             {costume.defaultColors.slice(0, 4).map((color) => (
               <span
                 key={color.name}
                 title={color.name}
-                className="h-4 w-4 rounded-full border border-black/15"
+                className="h-3.5 w-3.5 rounded-full border border-black/20"
                 style={{ backgroundColor: color.hex }}
               />
             ))}
-            <span className="text-[11px] text-[#6B6266] ml-1">+ Custom</span>
+            <span className="text-[11px] text-[#8C6D2E] font-medium ml-1">+ Colour</span>
           </div>
 
           <span className="inline-flex items-center gap-1 text-xs font-bold text-[#6B1D2F] group-hover:translate-x-0.5 transition-transform">

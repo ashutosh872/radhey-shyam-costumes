@@ -1,165 +1,276 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, Award, Scissors, Sparkles, Users } from "lucide-react";
+import { ArrowRight, Award, Quote, Scissors, Sparkles, Users } from "lucide-react";
 import { classicalForms, folkStates } from "@/lib/catalog";
 import { useSiteStore } from "@/lib/site-store";
+import { assetPath } from "@/lib/site-config";
 import { CostumeCard } from "@/components/CostumeCard";
 
 export default function HomePage() {
   const { config: siteConfig, costumes } = useSiteStore();
-  const featured = costumes.filter((c) => c.featured);
+  const mostPopular = costumes.slice(0, 4);
+  const newestProducts = costumes.slice(4, 8);
 
   return (
     <div>
-      {/* Hero Section */}
-      <section className="relative overflow-hidden border-b border-[#E8DEC8] bg-gradient-to-br from-[#FAF7F2] via-[#F4ECE0] to-[#EADBC2]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-7 space-y-6">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#C89B3C] bg-white/80 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-[#6B1D2F]">
-              <Sparkles className="h-3.5 w-3.5 text-[#C89B3C]" />
-              Family Heritage Since {siteConfig.establishedYear}
+      {/* 1. Vibrant Royal Hero Banner (vastravinyas.com inspired) */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#4D1321] via-[#6B1D2F] to-[#2B0A12] text-white">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-6 space-y-6">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#E6C36E]/50 bg-black/25 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-[#E6C36E]">
+              <Sparkles className="h-3.5 w-3.5" />
+              Est. {siteConfig.establishedYear} &bull; {siteConfig.businessName}
             </span>
 
-            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-[#1F1A1C] leading-[1.12]">
-              Authentic Indian Classical, Folk &amp; Contemporary Dance Costumes
+            <h1 className="font-serif text-3xl sm:text-5xl lg:text-[52px] font-bold leading-[1.12] text-white">
+              Crafting Timeless Dance Attire for Over Seven Decades.
             </h1>
 
-            <p className="text-base sm:text-lg text-[#4A4245] max-w-2xl leading-relaxed">
+            <p className="text-base sm:text-lg text-[#F4ECE0]/90 max-w-xl leading-relaxed">
               {siteConfig.introText}
             </p>
 
-            <div className="flex flex-wrap gap-3 pt-2">
+            <div className="flex flex-wrap gap-3 pt-1">
               <Link
                 href="/costumes"
-                className="inline-flex items-center gap-2 rounded-full bg-[#6B1D2F] px-6 py-3.5 text-sm font-semibold text-white shadow-sm hover:bg-[#4D1321] transition-colors"
+                className="inline-flex items-center gap-2 rounded-full bg-[#C89B3C] px-6 py-3.5 text-sm font-bold text-[#1F1A1C] shadow-lg hover:bg-[#E6C36E] transition-colors"
               >
-                Explore Costume Catalog <ArrowRight className="h-4 w-4" />
+                Explore Costumes <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 href="/custom-orders"
-                className="inline-flex items-center gap-2 rounded-full border border-[#6B1D2F] bg-white px-6 py-3.5 text-sm font-semibold text-[#6B1D2F] hover:bg-[#FAF7F2] transition-colors"
+                className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white hover:bg-white/20 transition-colors"
               >
                 Custom &amp; Academy Orders
               </Link>
             </div>
           </div>
 
-          {/* Right Heritage Showcase Card */}
-          <div className="lg:col-span-5">
-            <div className="rounded-3xl border border-[#D8CBB3] bg-white p-6 sm:p-8 shadow-lg space-y-5">
-              <div className="flex items-center justify-between border-b border-[#F2ECE0] pb-4">
-                <div>
-                  <p className="text-xs uppercase tracking-widest text-[#8C6D2E] font-bold">
-                    75+ Years of Craft
-                  </p>
-                  <p className="font-serif text-2xl font-bold text-[#6B1D2F]">
-                    {siteConfig.businessName}
-                  </p>
+          {/* Hero Visual Photo Collage */}
+          <div className="lg:col-span-6 grid grid-cols-3 gap-3 sm:gap-4">
+            {[
+              { src: "/images/real/costume-1.jpeg", label: "Kathak" },
+              { src: "/images/real/costume-4.jpeg", label: "Bharatanatyam" },
+              { src: "/images/real/costume-8.jpeg", label: "Classical & Folk" },
+            ].map((item, idx) => (
+              <Link
+                key={item.src}
+                href="/costumes"
+                className={`group relative overflow-hidden rounded-2xl border-2 border-[#C89B3C]/60 shadow-2xl aspect-[3/4] ${
+                  idx === 1 ? "sm:-translate-y-4" : ""
+                }`}
+              >
+                <img
+                  src={assetPath(item.src)}
+                  alt={item.label}
+                  className="h-full w-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-3">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#E6C36E]">
+                    {item.label}
+                  </span>
                 </div>
-                <span className="rounded-2xl bg-[#6B1D2F] px-3.5 py-2 text-center text-white">
-                  <span className="block text-[10px] uppercase tracking-wider opacity-80">Est.</span>
-                  <span className="font-serif text-lg font-bold">1950</span>
-                </span>
-              </div>
-
-              <div className="grid grid-cols-2 gap-3 text-sm">
-                {[
-                  "Kathak",
-                  "Bharatanatyam",
-                  "Kuchipudi",
-                  "Mohiniyattam",
-                  "Odissi",
-                  "Folk (All States)",
-                  "Contemporary",
-                  "Academy Bulk Orders",
-                ].map((item) => (
-                  <div
-                    key={item}
-                    className="rounded-xl bg-[#FAF7F2] px-3.5 py-2.5 font-medium text-[#1F1A1C] border border-[#EFE7D8]"
-                  >
-                    {item}
-                  </div>
-                ))}
-              </div>
-
-              <p className="text-xs text-[#6B6266]">
-                Every costume can be customized with your preferred colours (<strong>+ Add a colour</strong>) and exact measurements.
-              </p>
-            </div>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Classical Dance Forms */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 space-y-8">
+      {/* 2. Classical Dance Categories Strip */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 space-y-7">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
             <p className="text-xs font-bold uppercase tracking-widest text-[#8C6D2E]">
-              Indian Classical Collection
+              Indian Classical &amp; Contemporary
             </p>
             <h2 className="font-serif text-3xl font-bold text-[#1F1A1C]">
-              Tailored for Every Classical Tradition
+              Shop by Dance Tradition
             </h2>
           </div>
           <Link
-            href="/costumes?category=classical"
+            href="/costumes"
             className="text-sm font-semibold text-[#6B1D2F] hover:underline inline-flex items-center gap-1"
           >
-            View All Classical <ArrowRight className="h-4 w-4" />
+            View Full Catalog <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
           {classicalForms.map((form) => (
             <Link
               key={form.slug}
               href={`/costumes?category=classical&form=${encodeURIComponent(form.name)}`}
-              className="group rounded-2xl border border-[#E8DEC8] bg-white p-5 hover:border-[#6B1D2F] hover:shadow-md transition-all"
+              className="group rounded-2xl border border-[#E8DEC8] bg-white p-4 hover:border-[#C89B3C] hover:shadow-md transition-all"
             >
-              <div className="h-2 w-10 rounded-full bg-[#C89B3C] mb-4 group-hover:w-16 transition-all" />
-              <h3 className="font-serif text-xl font-bold text-[#6B1D2F]">{form.name}</h3>
-              <p className="mt-1.5 text-xs text-[#574F52] leading-relaxed">{form.subtitle}</p>
+              <div className="h-1.5 w-8 rounded-full bg-[#C89B3C] mb-3 group-hover:w-14 transition-all" />
+              <h3 className="font-serif text-lg font-bold text-[#6B1D2F]">{form.name}</h3>
+              <p className="mt-1 text-[11px] text-[#574F52] leading-snug">{form.subtitle}</p>
             </Link>
           ))}
+          <Link
+            href="/costumes?category=contemporary"
+            className="group rounded-2xl border border-[#C89B3C]/60 bg-[#6B1D2F] p-4 text-white hover:bg-[#4D1321] transition-all"
+          >
+            <div className="h-1.5 w-8 rounded-full bg-[#E6C36E] mb-3 group-hover:w-14 transition-all" />
+            <h3 className="font-serif text-lg font-bold text-[#E6C36E]">Contemporary</h3>
+            <p className="mt-1 text-[11px] text-white/85 leading-snug">
+              Modern Stage &amp; Fusion Wear
+            </p>
+          </Link>
         </div>
       </section>
 
-      {/* Featured Costumes */}
-      <section className="bg-white border-y border-[#E8DEC8] py-16">
+      {/* 3. Most Popular (4-column portrait showcase like vastravinyas.com) */}
+      <section className="bg-white border-y border-[#E8DEC8] py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
               <p className="text-xs font-bold uppercase tracking-widest text-[#8C6D2E]">
-                Stage-Ready Designs
+                Dancer Favorites
               </p>
-              <h2 className="font-serif text-3xl font-bold text-[#1F1A1C]">
-                Featured Costumes
-              </h2>
+              <h2 className="font-serif text-3xl font-bold text-[#1F1A1C]">Most Popular</h2>
             </div>
             <Link
               href="/costumes"
               className="text-sm font-semibold text-[#6B1D2F] hover:underline inline-flex items-center gap-1"
             >
-              Browse Full Catalog <ArrowRight className="h-4 w-4" />
+              See All Costumes <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {featured.map((costume) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {mostPopular.map((costume) => (
               <CostumeCard key={costume.slug} costume={costume} />
             ))}
           </div>
         </div>
       </section>
 
-      {/* Folk by State + Contemporary */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 grid grid-cols-1 lg:grid-cols-12 gap-8">
+      {/* 4. Heritage Split Banner ("Elegance in Every Stitch") */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
+        <div className="rounded-3xl overflow-hidden border border-[#D8CBB3] bg-white shadow-md grid grid-cols-1 lg:grid-cols-12">
+          <div className="lg:col-span-5 relative min-h-[320px]">
+            <img
+              src={assetPath("/images/real/costume-6.jpeg")}
+              alt="Heritage Craftsmanship Since 1950"
+              className="h-full w-full object-cover object-top"
+            />
+          </div>
+          <div className="lg:col-span-7 p-8 sm:p-12 flex flex-col justify-center space-y-5 bg-gradient-to-br from-white to-[#FAF7F2]">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#8C6D2E]">
+              Celebrating Heritage &amp; Craftsmanship Since {siteConfig.establishedYear}
+            </span>
+            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#6B1D2F]">
+              Elegance in Every Stitch.
+            </h2>
+            <p className="text-sm sm:text-base text-[#4A4245] leading-relaxed">
+              {siteConfig.aboutStory}
+            </p>
+            <div className="flex flex-wrap gap-3 pt-1">
+              <Link
+                href="/about"
+                className="rounded-full bg-[#6B1D2F] px-6 py-3 text-xs font-bold text-white hover:bg-[#4D1321] transition-colors"
+              >
+                Our Story Since 1950
+              </Link>
+              <Link
+                href="/custom-orders"
+                className="rounded-full border border-[#6B1D2F] px-6 py-3 text-xs font-bold text-[#6B1D2F] hover:bg-[#FAF7F2] transition-colors"
+              >
+                Academy &amp; Group Orders
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Newest Products (4-column grid) */}
+      <section className="bg-white border-y border-[#E8DEC8] py-14">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-widest text-[#8C6D2E]">
+                Fresh from Our Workshop
+              </p>
+              <h2 className="font-serif text-3xl font-bold text-[#1F1A1C]">Newest Costumes</h2>
+            </div>
+            <Link
+              href="/costumes?category=folk"
+              className="text-sm font-semibold text-[#6B1D2F] hover:underline inline-flex items-center gap-1"
+            >
+              Explore Folk &amp; More <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {newestProducts.map((costume) => (
+              <CostumeCard key={costume.slug} costume={costume} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. 4-Step Custom Tailoring Flow (matching vastravinyas.com) */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 space-y-8">
+        <div className="text-center max-w-2xl mx-auto space-y-2">
+          <p className="text-xs font-bold uppercase tracking-widest text-[#8C6D2E]">
+            Tradition Tailored to Perfection
+          </p>
+          <h2 className="font-serif text-3xl font-bold text-[#1F1A1C]">
+            How Custom Inquiries Work
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {[
+            {
+              step: "01",
+              title: "Curate Your Selection",
+              desc: "Browse Classical, State-wise Folk, or Contemporary costume designs.",
+              icon: Sparkles,
+            },
+            {
+              step: "02",
+              title: "Personalize Your Choices",
+              desc: "Pick from studio colours or click + Add a colour for custom shades.",
+              icon: Award,
+            },
+            {
+              step: "03",
+              title: "Get Customized Solutions",
+              desc: "Choose standard sizing or enter exact chest, waist & length measurements.",
+              icon: Scissors,
+            },
+            {
+              step: "04",
+              title: "Send Inquiry Directly",
+              desc: "Send your solo or academy group request via WhatsApp or Inquiry Form.",
+              icon: Users,
+            },
+          ].map((item) => (
+            <div
+              key={item.step}
+              className="rounded-2xl border border-[#E8DEC8] bg-white p-6 space-y-3"
+            >
+              <div className="flex items-center justify-between">
+                <span className="font-serif text-2xl font-bold text-[#C89B3C]">{item.step}</span>
+                <item.icon className="h-5 w-5 text-[#6B1D2F]" />
+              </div>
+              <h3 className="font-serif text-lg font-bold text-[#1F1A1C]">{item.title}</h3>
+              <p className="text-xs text-[#574F52] leading-relaxed">{item.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 7. Folk by State + Testimonial Banner */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-16 grid grid-cols-1 lg:grid-cols-12 gap-8">
         <div className="lg:col-span-7 rounded-3xl border border-[#E8DEC8] bg-white p-6 sm:p-8 space-y-5">
           <div className="flex items-center justify-between">
             <div>
               <p className="text-xs font-bold uppercase tracking-widest text-[#8C6D2E]">
-                Regional Heritage
+                Regional Folk Traditions
               </p>
               <h2 className="font-serif text-2xl font-bold text-[#1F1A1C]">
                 Indian Folk Dance by State
@@ -187,45 +298,15 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Contemporary + Why Us */}
-        <div className="lg:col-span-5 flex flex-col gap-6">
-          <div className="rounded-3xl bg-[#6B1D2F] text-white p-6 sm:p-8 space-y-4">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#E6C36E]">
-              Modern &amp; Fusion
-            </span>
-            <h2 className="font-serif text-2xl font-bold">
-              Contemporary Dance Costumes
-            </h2>
-            <p className="text-sm text-white/85 leading-relaxed">
-              Breathable, stretch-friendly asymmetric drapes and Indo-contemporary fusion
-              ensembles tailored for modern choreography.
-            </p>
-            <Link
-              href="/costumes?category=contemporary"
-              className="inline-flex items-center gap-2 rounded-full bg-[#C89B3C] px-5 py-2.5 text-xs font-bold text-[#1F1A1C] hover:bg-[#E6C36E] transition-colors"
-            >
-              Explore Contemporary <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-          </div>
-
-          <div className="rounded-3xl border border-[#E8DEC8] bg-white p-6 space-y-4">
-            <h3 className="font-serif text-xl font-bold text-[#1F1A1C]">
-              Why Dancers Trust Us Since 1950
-            </h3>
-            <div className="space-y-3 text-sm text-[#4A4245]">
-              <div className="flex items-start gap-3">
-                <Award className="h-5 w-5 text-[#C89B3C] shrink-0 mt-0.5" />
-                <span>75+ years of multi-generational family tailoring expertise.</span>
-              </div>
-              <div className="flex items-start gap-3">
-                <Scissors className="h-5 w-5 text-[#C89B3C] shrink-0 mt-0.5" />
-                <span>Custom measurements, stage-tested pleats, and custom colour options.</span>
-              </div>
-              <div className="flex items-start gap-3">
-                <Users className="h-5 w-5 text-[#C89B3C] shrink-0 mt-0.5" />
-                <span>Bulk &amp; uniform stitching for dance academies, schools &amp; festivals.</span>
-              </div>
-            </div>
+        <div className="lg:col-span-5 rounded-3xl bg-[#6B1D2F] text-white p-8 flex flex-col justify-between space-y-6">
+          <Quote className="h-8 w-8 text-[#E6C36E]" />
+          <p className="font-serif text-xl leading-relaxed text-white/95">
+            &ldquo;{siteConfig.businessName} delivers more than just outfits; they offer a piece
+            of our cultural heritage. Their attention to detail and stage-ready fitting make every
+            costume a masterpiece.&rdquo;
+          </p>
+          <div className="border-t border-white/15 pt-4 text-xs text-[#E6C36E] uppercase tracking-widest font-semibold">
+            Trusted by Soloists &amp; Dance Academies Since {siteConfig.establishedYear}
           </div>
         </div>
       </section>

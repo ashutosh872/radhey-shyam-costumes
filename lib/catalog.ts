@@ -13,6 +13,7 @@ export interface Costume {
   defaultColors: { name: string; hex: string }[];
   accentGradient: string;
   image?: string;
+  gallery?: string[];
   featured?: boolean;
 }
 
@@ -51,7 +52,8 @@ export const costumes: Costume[] = [
       { name: "Ivory & Gold", hex: "#E7DFD1" },
     ],
     accentGradient: "from-[#6B1D2F] via-[#8E2940] to-[#C89B3C]",
-    image: "/images/kathak-costume.jpg",
+    image: "/images/real/costume-1.jpeg",
+    gallery: ["/images/real/costume-1.jpeg", "/images/real/costume-2.jpeg", "/images/kathak-costume.jpg"],
     featured: true,
   },
   {
@@ -70,7 +72,8 @@ export const costumes: Costume[] = [
       { name: "Rani Pink", hex: "#9D174D" },
     ],
     accentGradient: "from-[#8B1E2B] via-[#9D174D] to-[#D4A84B]",
-    image: "/images/kathak-costume.jpg",
+    image: "/images/real/costume-2.jpeg",
+    gallery: ["/images/real/costume-2.jpeg", "/images/real/costume-3.jpeg", "/images/kathak-costume.jpg"],
     featured: true,
   },
   {
@@ -89,7 +92,8 @@ export const costumes: Costume[] = [
       { name: "Peacock Teal", hex: "#0F766E" },
     ],
     accentGradient: "from-[#991B1B] via-[#B45309] to-[#D97706]",
-    image: "/images/bharatanatyam-costume.jpg",
+    image: "/images/real/costume-4.jpeg",
+    gallery: ["/images/real/costume-4.jpeg", "/images/real/costume-5.jpeg", "/images/bharatanatyam-costume.jpg"],
     featured: true,
   },
   {
@@ -108,7 +112,8 @@ export const costumes: Costume[] = [
       { name: "Royal Purple", hex: "#581C87" },
     ],
     accentGradient: "from-[#C2410C] via-[#9A3412] to-[#C89B3C]",
-    image: "/images/bharatanatyam-costume.jpg",
+    image: "/images/real/costume-6.jpeg",
+    gallery: ["/images/real/costume-6.jpeg", "/images/real/costume-7.jpeg", "/images/bharatanatyam-costume.jpg"],
     featured: true,
   },
   {
@@ -126,7 +131,8 @@ export const costumes: Costume[] = [
       { name: "Cream & Copper Gold", hex: "#D6C7B2" },
     ],
     accentGradient: "from-[#D6C7B2] via-[#C89B3C] to-[#8C6D2E]",
-    image: "/images/mohiniyattam-costume.jpg",
+    image: "/images/real/costume-8.jpeg",
+    gallery: ["/images/real/costume-8.jpeg", "/images/mohiniyattam-costume.jpg"],
     featured: true,
   },
   {
@@ -145,7 +151,8 @@ export const costumes: Costume[] = [
       { name: "Indigo & Red", hex: "#312E81" },
     ],
     accentGradient: "from-[#A16207] via-[#7C2D12] to-[#312E81]",
-    image: "/images/odissi-costume.jpg",
+    image: "/images/real/costume-9.jpeg",
+    gallery: ["/images/real/costume-9.jpeg", "/images/odissi-costume.jpg"],
     featured: true,
   },
   {
@@ -165,7 +172,8 @@ export const costumes: Costume[] = [
       { name: "Black & Multi", hex: "#1F2937" },
     ],
     accentGradient: "from-[#BE185D] via-[#D97706] to-[#1D4ED8]",
-    image: "/images/folk-garba-costume.jpg",
+    image: "/images/real/costume-10.jpeg",
+    gallery: ["/images/real/costume-10.jpeg", "/images/folk-garba-costume.jpg"],
   },
   {
     slug: "assam-bihu-muga-mekhela",
@@ -183,7 +191,8 @@ export const costumes: Costume[] = [
       { name: "Ivory & Crimson", hex: "#991B1B" },
     ],
     accentGradient: "from-[#CA8A04] via-[#B45309] to-[#991B1B]",
-    image: "/images/folk-garba-costume.jpg",
+    image: "/images/real/costume-11.jpeg",
+    gallery: ["/images/real/costume-11.jpeg", "/images/folk-garba-costume.jpg"],
   },
   {
     slug: "maharashtra-lavani-nauvari-set",
@@ -202,7 +211,8 @@ export const costumes: Costume[] = [
       { name: "Magenta", hex: "#A21CAF" },
     ],
     accentGradient: "from-[#6B21A8] via-[#A21CAF] to-[#C89B3C]",
-    image: "/images/odissi-costume.jpg",
+    image: "/images/real/costume-3.jpeg",
+    gallery: ["/images/real/costume-3.jpeg", "/images/odissi-costume.jpg"],
   },
   {
     slug: "punjab-bhangra-giddha-ensemble",
@@ -221,7 +231,8 @@ export const costumes: Costume[] = [
       { name: "Crimson & Gold", hex: "#DC2626" },
     ],
     accentGradient: "from-[#EA580C] via-[#DC2626] to-[#1D4ED8]",
-    image: "/images/folk-garba-costume.jpg",
+    image: "/images/real/costume-5.jpeg",
+    gallery: ["/images/real/costume-5.jpeg", "/images/folk-garba-costume.jpg"],
   },
   {
     slug: "rajasthan-ghoomar-poshak",
@@ -240,7 +251,8 @@ export const costumes: Costume[] = [
       { name: "Rani Pink", hex: "#DB2777" },
     ],
     accentGradient: "from-[#B91C1C] via-[#D97706] to-[#DB2777]",
-    image: "/images/folk-garba-costume.jpg",
+    image: "/images/real/costume-7.jpeg",
+    gallery: ["/images/real/costume-7.jpeg", "/images/folk-garba-costume.jpg"],
   },
   {
     slug: "contemporary-fusion-flow-costume",
