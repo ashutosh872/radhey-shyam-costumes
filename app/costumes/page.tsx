@@ -13,11 +13,12 @@ function CatalogContent() {
   const initialCat = (searchParams.get("category") as MainCategory | null) ?? "all";
   const initialForm = searchParams.get("form") ?? "all";
   const initialState = searchParams.get("state") ?? "all";
+  const initialQ = searchParams.get("q") ?? "";
 
   const [category, setCategory] = useState<string>(initialCat);
   const [danceForm, setDanceForm] = useState<string>(initialForm);
   const [stateFilter, setStateFilter] = useState<string>(initialState);
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(initialQ);
 
   const filtered = useMemo(() => {
     return costumes.filter((c) => {
