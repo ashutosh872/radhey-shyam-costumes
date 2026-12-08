@@ -14,62 +14,65 @@ export default function HomePage() {
 
   return (
     <div>
-      {/* 1. Vibrant Royal Hero Banner (vastravinyas.com inspired) */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#4D1321] via-[#6B1D2F] to-[#2B0A12] text-white">
+      {/* 1. Ornate Royal Hero Banner (vastravinyas.com inspired) */}
+      <section className="relative overflow-hidden bg-[radial-gradient(ellipse_at_top_right,_#8E2940_0%,_#6B1D2F_42%,_#2B0A12_100%)] text-white border-b-4 border-[#C89B3C]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6 space-y-6">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#E6C36E]/50 bg-black/25 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-[#E6C36E]">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#E6C36E]/60 bg-black/30 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-[#E6C36E] shadow-sm">
               <Sparkles className="h-3.5 w-3.5" />
-              Est. {siteConfig.establishedYear} &bull; {siteConfig.businessName}
+              Family Heritage Since {siteConfig.establishedYear} &bull; {siteConfig.businessName}
             </span>
 
-            <h1 className="font-serif text-3xl sm:text-5xl lg:text-[52px] font-bold leading-[1.12] text-white">
-              Crafting Timeless Dance Attire for Over Seven Decades.
+            <h1 className="font-serif text-4xl sm:text-5xl lg:text-[54px] font-bold leading-[1.1] text-white drop-shadow-sm">
+              Crafting Timeless Dance Attire for Over{" "}
+              <span className="text-[#E6C36E]">Seven Decades.</span>
             </h1>
 
-            <p className="text-base sm:text-lg text-[#F4ECE0]/90 max-w-xl leading-relaxed">
+            <p className="text-base sm:text-lg text-[#F7EFE2]/95 max-w-xl leading-relaxed">
               {siteConfig.introText}
             </p>
 
             <div className="flex flex-wrap gap-3 pt-1">
               <Link
                 href="/costumes"
-                className="inline-flex items-center gap-2 rounded-full bg-[#C89B3C] px-6 py-3.5 text-sm font-bold text-[#1F1A1C] shadow-lg hover:bg-[#E6C36E] transition-colors"
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#C89B3C] to-[#E6C36E] px-7 py-3.5 text-sm font-bold text-[#1F1A1C] shadow-lg hover:brightness-105 transition-all"
               >
                 Explore Costumes <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 href="/custom-orders"
-                className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white hover:bg-white/20 transition-colors"
+                className="inline-flex items-center gap-2 rounded-full border-2 border-[#E6C36E]/70 bg-black/20 px-6 py-3.5 text-sm font-semibold text-white hover:bg-white/15 transition-colors"
               >
-                Custom &amp; Academy Orders
+                Send Custom Inquiry
               </Link>
             </div>
           </div>
 
-          {/* Hero Visual Photo Collage */}
-          <div className="lg:col-span-6 grid grid-cols-3 gap-3 sm:gap-4">
+          {/* Ornate Gold-Framed Gallery Showcase */}
+          <div className="lg:col-span-6 grid grid-cols-3 gap-3 sm:gap-5 items-center">
             {[
               { src: "/images/real/costume-1.jpeg", label: "Kathak" },
               { src: "/images/real/costume-4.jpeg", label: "Bharatanatyam" },
-              { src: "/images/real/costume-8.jpeg", label: "Classical & Folk" },
+              { src: "/images/real/costume-8.jpeg", label: "Mohiniyattam & Folk" },
             ].map((item, idx) => (
               <Link
                 key={item.src}
                 href="/costumes"
-                className={`group relative overflow-hidden rounded-2xl border-2 border-[#C89B3C]/60 shadow-2xl aspect-[3/4] ${
-                  idx === 1 ? "sm:-translate-y-4" : ""
+                className={`group relative overflow-hidden rounded-t-full rounded-b-2xl border-[3px] border-[#E6C36E] bg-[#2B0A12] p-1 shadow-[0_20px_50px_rgba(0,0,0,0.45)] aspect-[3/4] ${
+                  idx === 1 ? "sm:-translate-y-5 scale-[1.03]" : ""
                 }`}
               >
-                <img
-                  src={assetPath(item.src)}
-                  alt={item.label}
-                  className="h-full w-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-3">
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#E6C36E]">
-                    {item.label}
-                  </span>
+                <div className="relative h-full w-full overflow-hidden rounded-t-full rounded-b-xl">
+                  <img
+                    src={assetPath(item.src)}
+                    alt={item.label}
+                    className="h-full w-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-3 text-center">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#E6C36E]">
+                      {item.label}
+                    </span>
+                  </div>
                 </div>
               </Link>
             ))}

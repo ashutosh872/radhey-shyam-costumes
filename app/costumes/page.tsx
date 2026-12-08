@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, Suspense } from "react";
+import { useEffect, useMemo, useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { Search } from "lucide-react";
 import { classicalForms, folkStates, type MainCategory } from "@/lib/catalog";
@@ -19,6 +19,13 @@ function CatalogContent() {
   const [danceForm, setDanceForm] = useState<string>(initialForm);
   const [stateFilter, setStateFilter] = useState<string>(initialState);
   const [query, setQuery] = useState(initialQ);
+
+  useEffect(() => {
+    setCategory(initialCat);
+    setDanceForm(initialForm);
+    setStateFilter(initialState);
+    setQuery(initialQ);
+  }, [initialCat, initialForm, initialState, initialQ]);
 
   const filtered = useMemo(() => {
     return costumes.filter((c) => {

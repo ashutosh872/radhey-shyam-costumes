@@ -133,14 +133,14 @@ export function Navbar() {
               </Link>
             </nav>
 
-            {/* Right Icons: Search + Login (matching reference site) */}
+            {/* Right Icons + Inquiry CTA */}
             <div className="flex items-center gap-2 shrink-0">
               <button
                 type="button"
                 onClick={() => setSearchOpen(!searchOpen)}
                 aria-label="Search Costumes"
                 title="Search Costumes"
-                className="rounded-full p-2.5 text-[#1F1A1C] hover:bg-[#EFE7D8] hover:text-[#6B1D2F] transition-colors"
+                className="rounded-full p-2 text-[#1F1A1C] hover:bg-[#EFE7D8] hover:text-[#6B1D2F] transition-colors"
               >
                 <Search className="h-5 w-5" />
               </button>
@@ -150,7 +150,7 @@ export function Navbar() {
                 onClick={() => setAuthOpen(true)}
                 aria-label="Sign In / Account"
                 title={user ? `Signed in as ${user.name}` : "Sign In / Sign Up"}
-                className="inline-flex items-center gap-1.5 rounded-full p-2.5 text-[#1F1A1C] hover:bg-[#EFE7D8] hover:text-[#6B1D2F] transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-full p-2 text-[#1F1A1C] hover:bg-[#EFE7D8] hover:text-[#6B1D2F] transition-colors"
               >
                 <User className="h-5 w-5" />
                 {user && (
@@ -159,6 +159,13 @@ export function Navbar() {
                   </span>
                 )}
               </button>
+
+              <Link
+                href="/custom-orders"
+                className="hidden sm:inline-flex items-center rounded-full bg-[#6B1D2F] px-4 py-2 text-xs font-semibold text-white hover:bg-[#4D1321] transition-colors whitespace-nowrap"
+              >
+                Send Inquiry
+              </Link>
 
               <button
                 type="button"
