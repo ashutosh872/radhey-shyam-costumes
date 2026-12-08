@@ -66,7 +66,7 @@ export default function HomePage() {
           {/* Large Featured Portrait Showcase Card */}
           <div className="lg:col-span-5 hidden sm:block">
             <Link
-              href="/costumes/royal-kathak-anarkali-set"
+              href="/costumes"
               className="group block relative overflow-hidden rounded-t-full rounded-b-3xl border-[4px] border-[#E6C36E] bg-[#1F070D] p-1.5 shadow-[0_25px_60px_rgba(0,0,0,0.6)] max-w-sm mx-auto aspect-[3/4]"
             >
               <div className="relative h-full w-full overflow-hidden rounded-t-full rounded-b-2xl">
