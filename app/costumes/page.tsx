@@ -48,12 +48,26 @@ function CatalogContent() {
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 space-y-8">
       <div className="space-y-2">
-        <p className="text-xs font-bold uppercase tracking-widest text-[#8C6D2E]">
-          Radhey Shyam Collection
-        </p>
-        <h1 className="font-serif text-3xl sm:text-4xl font-bold text-[#1F1A1C]">
-          Dance Costume Catalog
-        </h1>
+        <nav className="text-xs text-[#8C6D2E] font-medium">
+          Home / Costumes
+          {category !== "all" ? ` / ${category}` : ""}
+          {danceForm !== "all" ? ` / ${danceForm}` : ""}
+          {stateFilter !== "all" ? ` / ${stateFilter}` : ""}
+        </nav>
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <h1 className="font-serif text-3xl sm:text-4xl font-bold text-[#1F1A1C] capitalize">
+            {danceForm !== "all"
+              ? `${danceForm} Costumes`
+              : stateFilter !== "all"
+                ? `${stateFilter} Folk Costumes`
+                : category === "all"
+                  ? "All Dance Costumes"
+                  : `${category} Dance Costumes`}
+          </h1>
+          <span className="text-xs text-[#574F52]">
+            Showing {filtered.length} {filtered.length === 1 ? "costume" : "costumes"}
+          </span>
+        </div>
         <p className="text-sm text-[#574F52] max-w-2xl">
           Browse our Classical, State-wise Folk, and Contemporary dancewear. Every design can
           be tailored in custom colours and measurements—select any costume to send an inquiry.

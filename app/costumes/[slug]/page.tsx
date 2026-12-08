@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, CheckCircle2 } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { costumes, getCostumeBySlug } from "@/lib/catalog";
 import { InquiryPanel } from "@/components/InquiryPanel";
 import { CostumeGallery } from "@/components/CostumeGallery";
+import { CostumeReviews } from "@/components/CostumeReviews";
 import { CostumeCard } from "@/components/CostumeCard";
 
 export function generateStaticParams() {
@@ -63,28 +64,7 @@ export default async function CostumeDetailPage({
 
           <InquiryPanel costume={costume} />
 
-          <div className="rounded-2xl border border-[#E8DEC8] bg-white p-6 space-y-4">
-            <div className="space-y-1">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#8C6D2E]">
-                Fabric &amp; Finish
-              </p>
-              <p className="text-sm font-medium text-[#1F1A1C]">{costume.fabric}</p>
-            </div>
-
-            <div className="border-t border-[#F2ECE0] pt-4 space-y-2">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#8C6D2E]">
-                Set Includes
-              </p>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                {costume.includes.map((item) => (
-                  <li key={item} className="flex items-center gap-2 text-sm text-[#1F1A1C]">
-                    <CheckCircle2 className="h-4 w-4 text-[#6B1D2F] shrink-0" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+          <CostumeReviews costume={costume} />
         </div>
       </div>
 

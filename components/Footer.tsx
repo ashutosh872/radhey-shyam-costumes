@@ -78,9 +78,14 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-white/10 py-4 text-center text-xs text-[#A89F96]">
-        &copy; {config.establishedYear}&ndash;2026 {config.businessName}. Catalog &amp; Inquiry
-        Showcase.
+      <div className="border-t border-white/10 py-4 px-4 text-center text-xs text-[#A89F96] flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+        <span>
+          &copy; {config.establishedYear}&ndash;2026 {config.businessName}.
+        </span>
+        <Link href="/about" className="hover:text-white">About Us</Link>
+        <Link href="/contact" className="hover:text-white">Contact</Link>
+        <Link href="/privacy-policy" className="hover:text-white">Privacy Policy</Link>
+        <Link href="/terms" className="hover:text-white">Terms of Service</Link>
       </div>
     </footer>
   );
